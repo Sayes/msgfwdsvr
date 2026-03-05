@@ -1,0 +1,76 @@
+{
+    "mysql_reader":
+    {
+	    "host":"8.152.98.108",
+	    "port":3306,
+	    "database":"cegu_stockpicking",
+	    "username":"cgkj_db_u",
+	    "password":"cegukeji@123!",
+        "query_code":"SELECT code FROM `stock_info` WHERE is_delist = 0;",
+        "query_data01":"SELECT si.code,si.cs,si.cs_z,se.c,se.pctchg,se.iovr,se.bsor,se.vr,se.tr,si.is_th,si.tos FROM stock_info si INNER JOIN stock_extension1 se ON si.code = se.stock_code;"
+    },
+    "clickhouse_reader":
+    {
+        "host": "8.152.98.108",
+        "port": 9000,
+        "username": "admin",
+        "password": "goodluck",
+        "database": "cegu_db",
+        "dail_timeout": "10s",
+        "max_open_conns": 10,
+        "max_idle_conns": 5,
+        "settings": {
+            "use_client_time_zone": true 
+        }
+    },
+    "rediscluster_writer":
+    {
+        "addr_single": "8.152.98.108:6379",
+        "addrs": "8.152.98.108:6380,8.152.98.108:6381,8.152.98.108:6382",
+        "username":"cacher",
+        "password":"ccdis@123#",
+        "poolsize": 240,
+        "write_timeout": 10,
+        "read_timeout": 10,
+        "dail_timeout": 10
+    },
+    "kafka_consumer":
+    {
+        "bootstrap.servers":"8.152.98.108:9094",
+        "max.in.flight.requests.per.connection":"10",
+        "security.protocol":"SASL_PLAINTEXT",
+        "sasl.mechanism":"PLAIN",
+        "sasl.username":"cgkxu1",
+        "sasl.password":"BhNf%[S$GM",
+		"auto.offset.reset":"earliest",
+		"enable.auto.commit":false,
+		"auto.commit.interval.ms":"1000",
+        "client.id":"golang-consumer-kafka2ds"
+    },
+    "kafka_consumer.topic":"quote.v2",
+    "kafka_consumer.partition_num":10,
+    "kafka_producer":
+    {
+        "bootstrap.servers":"8.152.98.108:9094",
+        "batch.num.messages":"4096",
+        "request.timeout.ms":"60000",
+        "delivery.timeout.ms":"70000",
+        "max.in.flight.requests.per.connection":"10",
+        "queue.buffering.max.messages":"100000",
+        "compression.type":"none",
+        "go.delivery.reports":false,
+        "security.protocol":"SASL_PLAINTEXT",
+        "sasl.mechanism":"PLAIN",
+        "sasl.username":"cgkxu1",
+        "sasl.password":"BhNf%[S$GM",
+        "client.id":"golang-producer-2"
+    },
+    "kafka_producer.topic":"kafka2ds.v1",
+    "kafka_producer.partition_num":10,
+    "http_producer":"http://localhost:19083",
+    "worker.num":12,
+    "avgs_day_cnt":5,
+    "log":{
+        "level":"DEBUG"
+    }
+}
